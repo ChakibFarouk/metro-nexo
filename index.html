@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Nexo · Rutas de metro</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f8f7f2;
+      color: #152136;
+      font: 16px system-ui;
+    }
+    header,
+    main,
+    footer {
+      width: min(94%, 1190px);
+      margin: auto;
+    }
+    header,
+    nav,
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    header {
+      padding: 24px 0;
+      border-bottom: 2px solid;
+    }
+    strong {
+      font: bold 32px Arial;
+      letter-spacing: -2px;
+    }
+    strong b {
+      color: #ed502f;
+    }
+    a {
+      color: inherit;
+      font-size: 14px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 3%;
+      padding: 30px 0;
+    }
+    h1 {
+      letter-spacing: -1.5px;
+      font-size: 32px;
+      margin: 0 0 20px;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    select,
+    button {
+      font: inherit;
+      color: inherit;
+      border: 1px solid #c5c9ce;
+      border-radius: 8px;
+      background: white;
+      padding: 11px;
+      cursor: pointer;
+    }
+    select {
+      width: 100%;
+      margin: 6px 0;
+    }
+    button {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    button:hover {
+      border-color: #17243b;
+    }
+    #swap {
+      margin-left: auto;
+      display: block;
+      padding: 6px 11px;
+    }
+    article {
+      background: #17243b;
+      color: white;
+      border-radius: 13px;
+      margin-top: 16px;
+      padding: 18px;
+    }
+    article b {
+      font-size: 28px;
+      display: block;
+    }
+    article p {
+      margin: 8px 0;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    article div {
+      border-left: 5px solid;
+      padding-left: 11px;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+    article small {
+      display: block;
+      margin-top: 4px;
+      color: #d4deea;
+    }
+    section {
+      min-width: 0;
+      align-self: center;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      background: #eeede7;
+      border: 1px solid #dfddd4;
+      border-radius: 14px;
+    }
+    g {
+      cursor: pointer;
+    }
+    g:hover circle {
+      fill: #f6ca3a;
+    }
+    text {
+      font: 600 15px system-ui;
+      fill: #162138;
+      paint-order: stroke;
+      stroke: #eeede7;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+    nav {
+      margin: 15px 0;
+      font-size: 14px;
+      flex-wrap: wrap;
+    }
+    nav span {
+      border-bottom: 5px solid;
+      padding-bottom: 4px;
+    }
+    footer {
+      font-size: 14px;
+      color: #515a67;
+      padding-bottom: 24px;
+    }
+    aside > p {
+      font-size: 14px;
+    }
+    @media (max-width: 800px) {
+      main {
+        display: flex;
+        flex-direction: column;
+        padding: 18px 0;
+      }
+      section {
+        width: 100%;
+      }
+      header {
+        padding: 14px 0;
+      }
+      h1 {
+        font-size: 26px;
+        margin-bottom: 12px;
+      }
+      article {
+        padding: 13px;
+        margin-bottom: 16px;
+      }
+      article b {
+        font-size: 23px;
+      }
+      article div {
+        margin-top: 10px;
+      }
+      nav {
+        font-size: 12px;
+      }
+      svg {
+        min-width: 0;
+      }
+      .map {
+        overflow: auto;
+      }
+      footer {
+        align-items: start;
+      }
+    }
+  </style>
+  <header>
+    <strong><b>///</b> Nexo</strong
+    ><a href="https://chakibfarouk.github.io/#proyectos">Volver al portfolio</a>
+  </header>
+  <main>
+    <aside>
+      <h1>Calcula tu ruta</h1>
+      <label>Origen<select id="from"></select></label
+      ><button id="swap">Intercambiar</button
+      ><label>Destino<select id="to"></select></label>
+      <label
+        >Preferencia<select id="pref">
+          <option>Menor tiempo</option>
+          <option>Menos transbordos</option>
+        </select></label
+      >
+      <article aria-live="polite"></article>
+    </aside>
+    <section>
+      <div class="map">
+        <svg
+          viewBox="0 0 800 550"
+          aria-label="Plano interactivo del metro ficticio de Puerto Azul"
+        ></svg>
+      </div>
+      <nav></nav>
+      <button id="zoom" aria-pressed="false">Ampliar plano</button>
+      <p id="hint"></p>
+    </section>
+  </main>
+  <footer>
+    Puerto Azul · Red ficticia para demostración. Los tiempos son simulados.
+  </footer>
+  <script src="app.js"></script>
+</html>
