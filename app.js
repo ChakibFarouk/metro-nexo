@@ -167,8 +167,8 @@ function render() {
   stops.forEach(([name, x, y], i) => {
     const selected = i === start || i === end,
       side = [2, 3, 7, 8, 9, 10, 13].includes(i),
-      below = [1, 3, 5, 12, 15, 17, 18, 20, 21].includes(i);
-    const right = [4, 14].includes(i);
+      below = [1, 3, 5, 12, 15, 16, 17, 18, 20, 21].includes(i);
+    const right = [4, 14, 17].includes(i);
     html +=
       '<g data-i="' +
       i +
