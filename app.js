@@ -166,8 +166,9 @@ function render() {
     .join("");
   stops.forEach(([name, x, y], i) => {
     const selected = i === start || i === end,
-      side = [7, 8, 9, 10, 18].includes(i),
-      below = [1, 3, 5, 12, 14, 17, 21].includes(i);
+      side = [2, 3, 7, 8, 9, 10, 13].includes(i),
+      below = [1, 3, 5, 12, 15, 17, 18, 20, 21].includes(i);
+    const right = [4, 14].includes(i);
     html +=
       '<g data-i="' +
       i +
@@ -180,11 +181,11 @@ function render() {
       '" fill="' +
       (selected ? "#ffcd44" : "white") +
       '" stroke="#17243b" stroke-width="3"/><text x="' +
-      (x + (side ? -18 : 0)) +
+      (x + (side ? -18 : right ? 18 : 0)) +
       '" y="' +
-      (y + (side ? 4 : below ? 32 : -22)) +
+      (y + (below ? 32 : -22)) +
       '" text-anchor="' +
-      (side ? "end" : "middle") +
+      (side ? "end" : right ? "start" : "middle") +
       '">' +
       name +
       "</text></g>";
